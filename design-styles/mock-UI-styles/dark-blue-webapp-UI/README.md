@@ -6,7 +6,7 @@ A dark indigo-navy web-app look for explanatory mock screens: a "Step N" header 
 
 - **Source:** `sample.html` and its screenshot `sample.png` (an order-orchestration step screen)
 - **Extracted:** 2026-11-29
-- **Use with:** `/create-mock-ui` (plugin `visual-style`)
+- **Use with:** `/create-mock-ui` (plugin `bb-visual-style`)
 
 ## Files
 

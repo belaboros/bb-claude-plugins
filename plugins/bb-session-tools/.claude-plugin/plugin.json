@@ -1,6 +1,6 @@
 {
-  "name": "session-tools",
-  "version": "0.1.0",
+  "name": "bb-session-tools",
+  "version": "0.2.0",
   "description": "Save the current Claude Code conversation as Markdown under doc/sessions.",
   "author": { "name": "Bela Boros" }
 }

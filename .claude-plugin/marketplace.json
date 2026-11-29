@@ -9,20 +9,20 @@
   },
   "plugins": [
     {
-      "name": "git-workflow",
-      "source": "./plugins/git-workflow",
+      "name": "bb-git-workflow",
+      "source": "./plugins/bb-git-workflow",
       "description": "Commit, merge into the main branch and (optionally) push, in one step.",
       "category": "development"
     },
     {
-      "name": "session-tools",
-      "source": "./plugins/session-tools",
+      "name": "bb-session-tools",
+      "source": "./plugins/bb-session-tools",
       "description": "Save the current Claude Code conversation as Markdown under doc/sessions.",
       "category": "productivity"
     },
     {
-      "name": "visual-style",
-      "source": "./plugins/visual-style",
+      "name": "bb-visual-style",
+      "source": "./plugins/bb-visual-style",
       "description": "Extract color schemes and design guides from images, screenshots and live web pages, create mock UI screens in a saved style, and draw step-by-step architecture diagrams of user journeys.",
       "category": "design"
     }

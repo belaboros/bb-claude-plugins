@@ -6,7 +6,7 @@ A dark indigo-navy style for explaining one step of a user journey through a sys
 
 - **Source:** [reference/sample.html](reference/sample.html) / [reference/sample.png](reference/sample.png), step 4 of a fictional checkout
 - **Extracted:** 2026-11-29
-- **Use with:** `/create-architecture-diagram-for-user-journey` (plugin `visual-style`)
+- **Use with:** `/create-architecture-diagram-for-user-journey` (plugin `bb-visual-style`)
 
 ## Files
 
@@ -16,7 +16,7 @@ A dark indigo-navy style for explaining one step of a user journey through a sys
 | [fonts.md](fonts.md) | font stacks and the type scale |
 | [design-guide.md](design-guide.md) | layout, components, states, multi-step rules, icons, voice, do / don't |
 | [style.css](style.css) | tokens, grid layout and component classes; paste into new diagrams |
-| [sample.html](sample.html) / [sample.png](sample.png) | the original re-created with the skill from [this prompt](../../../plugins/visual-style/skills/create-architecture-diagram-for-user-journey/examples/sample-prompt.md) |
+| [sample.html](sample.html) / [sample.png](sample.png) | the original re-created with the skill from [this prompt](../../../plugins/bb-visual-style/skills/create-architecture-diagram-for-user-journey/examples/sample-prompt.md) |
 | [reference/](reference/) | the original diagram the style was extracted from |
 
 ## At a glance
@@ -31,6 +31,6 @@ A dark indigo-navy style for explaining one step of a user journey through a sys
 
 ## Reuse
 
-Run `/create-architecture-diagram-for-user-journey` with a prompt written from its [prompt template](../../../plugins/visual-style/skills/create-architecture-diagram-for-user-journey/prompt-template.md), or paste:
+Run `/create-architecture-diagram-for-user-journey` with a prompt written from its [prompt template](../../../plugins/bb-visual-style/skills/create-architecture-diagram-for-user-journey/prompt-template.md), or paste:
 
 > Build a single self-contained HTML architecture diagram in the style in `design-styles/architectural-diagram-styles/dark-blue/`. Start from `sample.html` as the skeleton, paste `style.css` into a `<style>` block, and follow `design-guide.md`. Show step N of the journey: header with "Step N" pill, title and subtitle; frame with columns actor | core system with its components | services in lanes with their external systems; one active box with the periwinkle glow, one dashed live connector, and a legend. Content: <describe the journey step>.

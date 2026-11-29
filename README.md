@@ -6,9 +6,9 @@ My personal Claude Code plugin marketplace: skills and commands for pet-project 
 
 | Plugin | Skills | Use in |
 |---|---|---|
-| `git-workflow` | `/commit-merge-push`, `/commit-merge` | every git project |
-| `session-tools` | `/save-chat-history` (writes to `doc/sessions/`) | every project |
-| `visual-style` | `/extract-color-scheme`, `/extract-design-guide`, `/extract-color-scheme-and-design-guide-from-webpage`, `/create-mock-ui`, `/create-architecture-diagram-for-user-journey` | projects that generate images, UI mocks, architecture diagrams or HTML pages |
+| `bb-git-workflow` | `/commit-merge-push`, `/commit-merge` | every git project |
+| `bb-session-tools` | `/save-chat-history` (writes to `doc/sessions/`) | every project |
+| `bb-visual-style` | `/extract-color-scheme`, `/extract-design-guide`, `/extract-color-scheme-and-design-guide-from-webpage`, `/create-mock-ui`, `/create-architecture-diagram-for-user-journey` | projects that generate images, UI mocks, architecture diagrams or HTML pages |
 
 ## Install
 
@@ -23,8 +23,8 @@ To install from a local clone instead, start Claude in the clone's root and run 
 Enable the everywhere plugins at user scope:
 
 ```
-/plugin install git-workflow@bb-claude-plugins
-/plugin install session-tools@bb-claude-plugins
+/plugin install bb-git-workflow@bb-claude-plugins
+/plugin install bb-session-tools@bb-claude-plugins
 ```
 
 Enable project-specific plugins only in the project that needs them, by putting this in its `.claude/settings.json`:
@@ -34,7 +34,7 @@ Enable project-specific plugins only in the project that needs them, by putting 
   "extraKnownMarketplaces": {
     "bb-claude-plugins": { "source": { "source": "github", "repo": "belaboros/bb-claude-plugins" } }
   },
-  "enabledPlugins": { "visual-style@bb-claude-plugins": true }
+  "enabledPlugins": { "bb-visual-style@bb-claude-plugins": true }
 }
 ```
 
@@ -56,7 +56,7 @@ Try skills straight from the working copy before pushing them to GitHub.
    claude --plugin-dir ./plugins
    ```
 
-   `--plugin-dir` loads plugins for this session only and installs nothing. Pointed at `plugins/`, it loads every plugin in it. To load just one, pass its folder instead (`--plugin-dir ./plugins/visual-style`). You can repeat the flag.
+   `--plugin-dir` loads plugins for this session only and installs nothing. Pointed at `plugins/`, it loads every plugin in it. To load just one, pass its folder instead (`--plugin-dir ./plugins/bb-visual-style`). You can repeat the flag.
 
 3. **Edit and retry.** After changing a `SKILL.md` or a script, run `/reload-plugins` in the session and invoke the skill again. You don't need to restart.
 
@@ -89,7 +89,7 @@ Try skills straight from the working copy before pushing them to GitHub.
 
 ## Design styles
 
-The `visual-style` skills save what they extract under `design-styles/`, one folder per style:
+The `bb-visual-style` skills save what they extract under `design-styles/`, one folder per style:
 
 | Folder | Filled by | Contents |
 |---|---|---|
@@ -114,4 +114,4 @@ plugins/<plugin>/
   scripts/                           # helpers shared by the plugin's skills
 ```
 
-The `visual-style` scripts need [uv](https://docs.astral.sh/uv/) (or Python 3 with Pillow). The web-page capture uses Playwright with its Chromium (`uvx playwright install chromium`) or the local Google Chrome; without either it falls back to reading the HTML and CSS. `save-chat-history` needs only Python 3.
+The `bb-visual-style` scripts need [uv](https://docs.astral.sh/uv/) (or Python 3 with Pillow). The web-page capture uses Playwright with its Chromium (`uvx playwright install chromium`) or the local Google Chrome; without either it falls back to reading the HTML and CSS. `save-chat-history` needs only Python 3.

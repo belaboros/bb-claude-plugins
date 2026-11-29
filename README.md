@@ -6,7 +6,7 @@ My personal Claude Code plugin marketplace: skills and commands for pet-project 
 
 | Plugin | Skills | Use in |
 |---|---|---|
-| `bb-git-workflow` | `/commit-merge-push`, `/commit-merge` | every git project |
+| `bb-git-workflow` | `/commit`, `/commit-push`, `/commit-merge-push`, `/commit-merge` | every git project |
 | `bb-session-tools` | `/save-chat-history` (writes to `doc/sessions/`) | every project |
 | `bb-visual-style` | `/extract-color-scheme`, `/extract-design-guide`, `/extract-color-scheme-and-design-guide-from-webpage`, `/create-mock-ui`, `/create-architecture-diagram-for-user-journey` | projects that generate images, UI mocks, architecture diagrams or HTML pages |
 

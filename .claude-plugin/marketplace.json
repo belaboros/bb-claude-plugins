@@ -11,7 +11,7 @@
     {
       "name": "bb-git-workflow",
       "source": "./plugins/bb-git-workflow",
-      "description": "Commit all changes, optionally push the branch, or merge into the main branch and push, in one step.",
+      "description": "Commit all changes, optionally push the branch, merge into the main branch and push, or merge through a GitHub PR once its checks pass, in one step.",
       "category": "development"
     },
     {

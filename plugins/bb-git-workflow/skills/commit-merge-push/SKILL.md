@@ -8,6 +8,7 @@ disable-model-invocation: true
 # Commit, merge, push
 
 Finish the current piece of work in a repo that has a remote: commit, merge into the main branch, push.
+For GitHub repos with a protected main branch, or when the merge should go through a PR, use `/commit-push-pr-merge` instead.
 
 User hint for the commit message (may be empty): $ARGUMENTS
 

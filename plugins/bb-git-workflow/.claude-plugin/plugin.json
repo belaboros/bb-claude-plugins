@@ -1,6 +1,6 @@
 {
   "name": "bb-git-workflow",
-  "version": "0.3.0",
-  "description": "Commit all changes, optionally push the branch, or merge into the main branch and push, in one step.",
+  "version": "0.4.0",
+  "description": "Commit all changes, optionally push the branch, merge into the main branch and push, or merge through a GitHub PR once its checks pass, in one step.",
   "author": { "name": "Bela Boros" }
 }

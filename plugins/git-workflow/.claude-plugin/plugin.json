@@ -1,0 +1,6 @@
+{
+  "name": "git-workflow",
+  "version": "0.1.0",
+  "description": "Commit, merge into the main branch and (optionally) push, in one step.",
+  "author": { "name": "Bela Boros" }
+}

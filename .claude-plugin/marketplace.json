@@ -1,0 +1,30 @@
+{
+  "name": "bb-claude-plugins",
+  "owner": {
+    "name": "Bela Boros"
+  },
+  "metadata": {
+    "description": "Personal skills and commands for pet-project development and everyday office work.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "git-workflow",
+      "source": "./plugins/git-workflow",
+      "description": "Commit, merge into the main branch and (optionally) push, in one step.",
+      "category": "development"
+    },
+    {
+      "name": "session-tools",
+      "source": "./plugins/session-tools",
+      "description": "Save the current Claude Code conversation as Markdown under doc/sessions.",
+      "category": "productivity"
+    },
+    {
+      "name": "visual-style",
+      "source": "./plugins/visual-style",
+      "description": "Extract color schemes and design guides from images, screenshots and live web pages, create mock UI screens in a saved style, and draw step-by-step architecture diagrams of user journeys.",
+      "category": "design"
+    }
+  ]
+}

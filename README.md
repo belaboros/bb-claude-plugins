@@ -1,0 +1,117 @@
+# bb-claude-plugins
+
+My personal Claude Code plugin marketplace: skills and commands for pet-project development and everyday office work.
+
+## Plugins
+
+| Plugin | Skills | Use in |
+|---|---|---|
+| `git-workflow` | `/commit-merge-push`, `/commit-merge` | every git project |
+| `session-tools` | `/save-chat-history` (writes to `doc/sessions/`) | every project |
+| `visual-style` | `/extract-color-scheme`, `/extract-design-guide`, `/extract-color-scheme-and-design-guide-from-webpage`, `/create-mock-ui`, `/create-architecture-diagram-for-user-journey` | projects that generate images, UI mocks, architecture diagrams or HTML pages |
+
+## Install
+
+Add the marketplace once (user level):
+
+```
+/plugin marketplace add belaboros/bb-claude-plugins
+```
+
+To install from a local clone instead, start Claude in the clone's root and run `/plugin marketplace add ./`. To edit skills, use `--plugin-dir` instead (see [Develop new skills locally](#develop-new-skills-locally)).
+
+Enable the everywhere plugins at user scope:
+
+```
+/plugin install git-workflow@bb-claude-plugins
+/plugin install session-tools@bb-claude-plugins
+```
+
+Enable project-specific plugins only in the project that needs them, by putting this in its `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "bb-claude-plugins": { "source": { "source": "github", "repo": "belaboros/bb-claude-plugins" } }
+  },
+  "enabledPlugins": { "visual-style@bb-claude-plugins": true }
+}
+```
+
+Pull updates with `/plugin marketplace update bb-claude-plugins`.
+
+## Develop new skills locally
+
+Try skills straight from the working copy before pushing them to GitHub.
+
+1. **Work on a branch** so `main` stays clean:
+
+   ```bash
+   git switch -c <topic>
+   ```
+
+2. **Start Claude with the plugins loaded from this folder:**
+
+   ```bash
+   claude --plugin-dir ./plugins
+   ```
+
+   `--plugin-dir` loads plugins for this session only and installs nothing. Pointed at `plugins/`, it loads every plugin in it. To load just one, pass its folder instead (`--plugin-dir ./plugins/visual-style`). You can repeat the flag.
+
+3. **Edit and retry.** After changing a `SKILL.md` or a script, run `/reload-plugins` in the session and invoke the skill again. You don't need to restart.
+
+   Avoid `/plugin marketplace add <local path>` while you're still changing things: installed plugins are copied into Claude's plugin cache, so edits don't show up until you update the plugin.
+
+4. **Test skills with side effects in a throwaway repo.** Running `/commit-merge-push` here would push work in progress. Use a scratch repo with a local bare repo as its remote:
+
+   Run this from the root of your clone; `PLUGINS` remembers where the plugins are:
+
+   ```bash
+   PLUGINS="$(git rev-parse --show-toplevel)/plugins"
+   mkdir -p /tmp/skilltest && cd /tmp/skilltest
+   git init -q --bare remote.git && git clone -q remote.git work && cd work
+   git commit -q --allow-empty -m init && git push -q -u origin HEAD
+   git switch -c feature && echo hi > a.txt
+   claude --plugin-dir "$PLUGINS"
+   ```
+
+   For `/commit-merge`, use a repo without a remote (a plain `git init`).
+
+5. **Validate:**
+
+   ```bash
+   claude plugin validate .
+   ```
+
+6. **Ship.** Bump `version` in each changed plugin's `plugin.json`. Then, back in this repo on your branch, run `claude --plugin-dir ./plugins` and use `/commit-merge-push`. It commits, merges into `main` and pushes to GitHub.
+
+7. **Pick up the published version** where it's installed: `/plugin marketplace update bb-claude-plugins`.
+
+## Design styles
+
+The `visual-style` skills save what they extract under `design-styles/`, one folder per style:
+
+| Folder | Filled by | Contents |
+|---|---|---|
+| `design-styles/webpage-styles/<name>/` | `/extract-color-scheme-and-design-guide-from-webpage` | color scheme, design guide, `style.css`, `sample.html` |
+| `design-styles/mock-UI-styles/<name>/` | `/extract-design-guide`, or by hand | design guide with tokens and mock prompt; read by `/create-mock-ui` |
+| `design-styles/picture-styles/<name>/` | `/extract-color-scheme` | color scheme with image-generation prompt |
+| `design-styles/architectural-diagram-styles/<name>/` | by hand (from a reference diagram) | color scheme, fonts, design guide, `style.css`, `sample.html` / `sample.png`; read by `/create-architecture-diagram-for-user-journey` |
+
+`/create-mock-ui <style> <screen description>` builds a new mock screen (HTML + PNG) in one of the `mock-UI-styles`; `mock-UI-styles/dark-blue-webapp-UI/` is a complete example of a style folder.
+
+`/create-architecture-diagram-for-user-journey <style> <journey>` draws a user journey as one architecture diagram per step (HTML + PNG), all with the same layout, so only the states and the "now" highlight move between steps. Write the journey with the skill's `prompt-template.md`; `architectural-diagram-styles/dark-blue/` is the example style, and its `sample.*` was made from the skill's `examples/sample-prompt.md`.
+
+Name each folder after the look, not the source (e.g. `webpage-styles/creamy-warm`). Each style's README or guide has a ready-to-paste prompt for reusing it.
+
+## Layout
+
+```
+.claude-plugin/marketplace.json      # lists the plugins
+plugins/<plugin>/
+  .claude-plugin/plugin.json         # name, version, description
+  skills/<skill>/SKILL.md            # one folder per skill (+ scripts/, references/)
+  scripts/                           # helpers shared by the plugin's skills
+```
+
+The `visual-style` scripts need [uv](https://docs.astral.sh/uv/) (or Python 3 with Pillow). The web-page capture uses Playwright with its Chromium (`uvx playwright install chromium`) or the local Google Chrome; without either it falls back to reading the HTML and CSS. `save-chat-history` needs only Python 3.

@@ -1,0 +1,8 @@
+{
+  "name": "visual-style",
+  "version": "0.4.0",
+  "description": "Extract color schemes and design guides from images, screenshots and live web pages, create mock UI screens in a saved style, and draw step-by-step architecture diagrams of user journeys.",
+  "author": {
+    "name": "Bela Boros"
+  }
+}

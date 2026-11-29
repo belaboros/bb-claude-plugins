@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShopNova checkout – Step 4</title>
+<style>
+/* dark-blue architecture-diagram style: tokens, layout and components for one step of a
+   user journey. Generated diagrams paste this file verbatim into a <style> block.
+   Layout is grid/flex, so boxes size themselves; connectors are drawn afterwards by the
+   wires script (see the skill's assets/wires.js) from the boxes' real positions. */
+
+:root{
+  /* surfaces, darkest -> lightest */
+  --bg-0:#0A0C24; --bg-3:#0C0E26; --bg-1:#0E1030; --bg-2:#14163A; --bg-hl:#10133A;
+  --bg-active:#1B2258; --chip:#23264F;
+  /* lines */
+  --line:#262A5E; --line-soft:#1E2150; --conn:#34387A;
+  /* text */
+  --text-hi:#F3F4FF; --text:#D5D8F0; --text-mid:#A9ADD0; --text-lo:#8A8EB8; --text-off:#4A4E78;
+  /* accent and roles */
+  --accent:#8EA2FF; --accent-glow:rgba(142,162,255,.35); --accent-ink:#0B0E2E;
+  --core:#6F6BE8; --core-icon:#7C5CFF; --user:#2F7FE6; --work:#3B57D9;
+  /* states */
+  --success:#4ADE80; --success-bg:#173F2E; --success-fg:#6EE7A0;
+  --info-bg:#262E6E; --info-fg:#A5B4FC; --eng-tile:#2A2D4A; --off-tile:#1E2040;
+  --warn:#F5B455; --warn-bg:#3D2E17; --danger:#F87171; --danger-bg:#3F1D25;
+  /* type */
+  --font:"Segoe UI",Inter,system-ui,sans-serif;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,monospace;
+  /* geometry (override per diagram in a :root block after this file) */
+  --screen-w:924px;
+  --col-actor:122px;      /* actor column */
+  --col-lanes:406px;      /* services + external systems column */
+  --gap-actor:16px;       /* actor <-> core */
+  --gap-core:28px;        /* core <-> lanes */
+  --svc-w:190px;          /* service card inside a lane */
+  --svc-ext-gap:36px;     /* service card <-> external pills */
+  --sub-min-h:176px;      /* core sub-component card height */
+  --off-opacity:.35;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg-0);font-family:var(--font);color:var(--text);}
+
+/* ---------- canvas ---------- */
+.screen{width:var(--screen-w);position:relative;overflow:hidden;padding-bottom:14px;
+  background:radial-gradient(ellipse at 30% 0%,#1A1C4A 0%,var(--bg-0) 60%);}
+svg.wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;}
+
+/* ---------- header band ---------- */
+.header{display:flex;gap:24px;align-items:flex-start;padding:11px 24px 18px 14px;
+  background:linear-gradient(180deg,#191B4A 0%,#12143A 100%);border-bottom:1px solid #23265A;}
+.step-pill{flex:none;margin-top:6px;background:var(--accent);color:var(--accent-ink);
+  font:600 13px var(--font);padding:3px 11px;border-radius:999px;white-space:nowrap;}
+.title{margin:0;font:600 20px/1.35 var(--font);color:var(--text-hi);}
+.subtitle{margin:4px 0 0;max-width:800px;font:400 16px/1.45 var(--font);color:var(--text-mid);}
+
+/* ---------- frame: three columns (actor | core | lanes), legend below ----------
+   Each .col is a flex column: its label on top, then its content. Actor and core
+   are centered vertically against the lanes, which set the height. */
+.frame{margin:16px 14px 0;padding:15px 12px 10px;background:var(--bg-1);
+  border:1px solid var(--line);border-radius:14px;display:grid;
+  grid-template-columns:var(--col-actor) minmax(0,1fr) var(--col-lanes);row-gap:14px;}
+.col{display:flex;flex-direction:column;gap:13px;min-width:0;}
+.col-core{margin:0 var(--gap-core) 0 var(--gap-actor);}
+.col > .actor,.col > .core{margin:auto 0;}
+.col-label{align-self:center;font:700 13px var(--font);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--text);white-space:nowrap;}
+.lane-labels{display:grid;grid-template-columns:var(--svc-w) minmax(0,1fr);column-gap:var(--svc-ext-gap);
+  padding:0 12px 0 4px;}
+.lane-labels .col-label{justify-self:center;}
+
+/* ---------- actor (the human who started the journey) ---------- */
+.actor{background:var(--bg-3);border:1.5px solid var(--accent);border-radius:12px;
+  text-align:center;padding:14px 8px;}
+.avatar{width:40px;height:40px;border-radius:50%;margin:0 auto 8px;
+  background:radial-gradient(circle at 35% 30%,#5A9BF0 0%,var(--user) 60%,#2468C4 100%);
+  color:#fff;font:700 14px/40px var(--font);}
+.actor-name{font:600 15px/1.3 var(--font);color:var(--text-hi);}
+.actor-via{font:400 13.5px/1.35 var(--font);color:var(--text-mid);margin-top:4px;}
+.actor .chip{margin-top:10px;text-align:left;}
+
+/* ---------- core: the one central system and its internal components ---------- */
+.core{background:var(--bg-2);border:2px solid var(--core);border-radius:16px;
+  padding:14px 12px 12px;}
+.core-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  font:600 17px var(--font);color:var(--text-hi);white-space:nowrap;}
+.icon-box{width:32px;height:32px;border-radius:8px;background:var(--core-icon);flex:none;
+  display:flex;align-items:center;justify-content:center;}
+.subs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(var(--sub-min-h),auto);gap:10px;}
+.sub{display:flex;flex-direction:column;background:var(--bg-3);border:1px solid var(--line-soft);
+  border-radius:10px;padding:12px 11px;}
+.sub h4{margin:0 0 6px;font:600 15.5px/1.25 var(--font);color:var(--text-hi);}
+.sub p{margin:0;font:400 13.5px/1.4 var(--font);color:var(--text-mid);}
+.sub .chip{margin-top:auto;}
+.sub.hl{background:var(--bg-hl);border:1.5px solid var(--accent);}  /* took part in this step */
+.sub.hl h4{color:var(--success);}
+
+/* ---------- lanes: one domain service and the external systems it uses ---------- */
+.lanes{display:flex;flex-direction:column;gap:8px;}
+.lane{display:grid;grid-template-columns:var(--svc-w) minmax(0,1fr);column-gap:var(--svc-ext-gap);
+  align-items:stretch;background:var(--bg-2);border-radius:12px;padding:4px 12px 4px 4px;}
+.lane.off{opacity:var(--off-opacity);}
+.svc{background:var(--bg-3);border:1px solid var(--line);border-radius:10px;padding:9px 12px;}
+.svc-row{display:flex;align-items:center;gap:9px;}
+.svc-name{font:600 16px var(--font);color:var(--text-hi);white-space:nowrap;}
+.lane.off .svc-name{color:var(--text-mid);}
+.svc .chip{margin-top:6px;padding:4px 8px;}
+.ext{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0;}
+.ext-pill{height:34px;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;
+  background:var(--bg-1);border:1px solid var(--line);border-radius:999px;
+  font:400 14px var(--font);color:var(--text);white-space:nowrap;}
+.ext:has(> :nth-child(2)) .ext-pill{height:30px;}
+.ext-pill svg{flex:none;}
+.ext-pill span{overflow:hidden;text-overflow:ellipsis;}
+
+/* ---------- the one "happening now" element (actor, sub or svc) ---------- */
+.active{background:var(--bg-active);border:1.5px solid var(--accent);
+  box-shadow:0 0 0 1px var(--accent),0 0 18px var(--accent-glow);}
+
+/* ---------- small parts ---------- */
+.tile{width:30px;height:30px;border-radius:6px;flex:none;text-align:center;font:700 12px/30px var(--font);}
+.tile.done{background:var(--success-bg);color:var(--success-fg);}
+.tile.work{background:var(--work);color:#fff;}
+.tile.eng{background:var(--eng-tile);color:var(--text-mid);}
+.tile.warn{background:var(--warn-bg);color:var(--warn);}       /* derived */
+.tile.error{background:var(--danger-bg);color:var(--danger);}  /* derived */
+.tile.off{background:var(--off-tile);color:var(--text-off);}
+
+.badge{display:inline-block;margin-top:6px;white-space:nowrap;font:700 11px var(--font);
+  letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;}
+.badge.working{background:var(--accent);color:var(--accent-ink);}
+.badge.done{background:var(--success-bg);color:var(--success-fg);}
+.badge.engaged{background:var(--info-bg);color:var(--info-fg);}
+.badge.warn{background:var(--warn-bg);color:var(--warn);}       /* derived */
+.badge.error{background:var(--danger-bg);color:var(--danger);}  /* derived */
+.badge.off{color:var(--text-off);padding-left:0;}
+
+.chip{background:var(--chip);color:var(--text-hi);font:500 12.5px/1.35 var(--mono);
+  padding:6px 9px;border-radius:6px;}
+
+/* ---------- connectors (drawn by the wires script) ---------- */
+.wire{stroke:var(--conn);stroke-width:1.5;fill:none;}
+.wire.off{opacity:var(--off-opacity);}
+.wire-now{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4;fill:none;}
+
+/* ---------- legend ---------- */
+.legend{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px 22px;padding:0 18px;
+  font:400 12.5px var(--font);color:var(--text-lo);}
+.legend span{display:flex;align-items:center;gap:7px;white-space:nowrap;}
+.sw{width:12px;height:12px;flex:none;border-radius:3px;display:inline-block;}
+.sw-actor{background:var(--user);}
+.sw-core{border:1.5px solid var(--core);}
+.sw-svc{border:1px solid var(--line);background:var(--bg-3);}
+.sw-ext{background:var(--bg-2);}
+.sw-warn{background:var(--warn-bg);border:1px solid var(--warn);}     /* derived */
+.sw-error{background:var(--danger-bg);border:1px solid var(--danger);} /* derived */
+
+/* diagram-specific */
+</style>
+</head>
+<body>
+<div class="screen">
+  <svg class="wires"></svg>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="step-pill">Step 4</div>
+    <div>
+      <h1 class="title">Payment Service authorizes the card</h1>
+      <p class="subtitle">Inventory has reserved the items. The orchestrator now asks the Payment Service
+        to authorize €149.90; the fraud check runs on the same call before money is held.</p>
+    </div>
+  </header>
+
+  <!-- FRAME -->
+  <main class="frame">
+    <!-- ACTOR -->
+    <section class="col col-actor">
+    <div class="col-label">Customer</div>
+    <div class="actor" id="actor">
+      <div class="avatar">LH</div>
+      <div class="actor-name">Lena Hofmann</div>
+      <div class="actor-via">via ShopNova web app</div>
+      <div class="chip">▶ place order #A-20931</div>
+    </div>
+    </section>
+
+    <!-- CORE -->
+    <section class="col col-core">
+    <div class="col-label">Order Orchestrator</div>
+    <div class="core" id="core">
+      <div class="core-head">
+        <div class="icon-box">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.6">
+            <circle cx="4" cy="4" r="2"/><circle cx="14" cy="4" r="2"/>
+            <circle cx="4" cy="14" r="2"/><circle cx="14" cy="14" r="2"/>
+            <circle cx="9" cy="9" r="1.6"/>
+            <path d="M5.5 5.5 7.8 7.8M12.5 5.5 10.2 7.8M5.5 12.5 7.8 10.2M12.5 12.5 10.2 10.2"/>
+          </svg>
+        </div>
+        Order Orchestrator
+      </div>
+      <div class="subs">
+        <div class="sub hl"><h4>Saga Manager</h4><p>Runs steps · rolls back on failure</p>
+          <div class="chip">step 4/7 → Payment</div></div>
+        <div class="sub"><h4>Cart Validator</h4><p>Prices · vouchers · limits</p></div>
+        <div class="sub hl"><h4>Policy Gate</h4><p>Fraud rules · spend limits · audit</p>
+          <div class="chip">risk score 0.12 ✓</div></div>
+        <div class="sub"><h4>Event Log</h4><p>Every hop · replayable</p></div>
+      </div>
+    </div>
+    </section>
+
+    <!-- LANES: one service + the external systems it uses -->
+    <section class="col col-lanes">
+    <div class="lane-labels">
+      <div class="col-label">Domain Services</div>
+      <div class="col-label">External Systems</div>
+    </div>
+    <div class="lanes">
+      <div class="lane">
+        <div class="svc" id="svc-cs"><div class="svc-row"><div class="tile done">CS</div><div class="svc-name">Cart Service</div></div>
+          <span class="badge done">Done</span></div>
+        <div class="ext"><div class="ext-pill" id="ext-redis"><svg class="ico" width="15" height="15" viewBox="0 0 24 24"><use href="#i-wrench"/></svg><span>Redis cache</span></div></div>
+      </div>
+
+      <div class="lane">
+        <div class="svc" id="svc-in"><div class="svc-row"><div class="tile done">IN</div><div class="svc-name">Inventory</div></div>
+          <span class="badge done">Done</span></div>
+        <div class="ext">
+          <div class="ext-pill" id="ext-wms"><svg class="ico" width="15" height="15" viewBox="0 0 24 24"><use href="#i-wrench"/></svg><span>Warehouse WMS</span></div>
+          <div class="ext-pill" id="ext-stock"><svg class="ico" width="15" height="15" viewBox="0 0 24 24"><use href="#i-wrench"/></svg><span>Stock DB</span></div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="svc active" id="svc-ps"><div class="svc-row"><div class="tile work">PS</div><div class="svc-name">Payment Service</div></div>
+          <span class="badge working">Working</span>
+          <div class="chip">▶ payment.authorize</div></div>
+        <div class="ext"><div class="ext-pill" id="ext-stripe"><svg class="ico" width="15" height="15" viewBox="0 0 24 24"><use href="#i-wrench"/></svg><span>Stripe gateway</span></div></div>
+      </div>
+
+      <div class="lane">
+        <div class="svc" id="svc-sh"><div class="svc-row"><div class="tile eng">SH</div><div class="svc-name">Shipping</div></div>
+          <span class="badge engaged">Engaged</span></div>
+        <div class="ext"><div class="ext-pill" id="ext-carrier"><svg class="ico" width="15" height="15" viewBox="0 0 24 24"><use href="#i-wrench"/></svg><span>Carrier API</span></div></div>
+      </div>
+
+      <div class="lane off">
+        <div class="svc" id="svc-lp"><div class="svc-row"><div class="tile off">LP</div><div class="svc-name">Loyalty Points</div></div>
+          <span class="badge off">Not needed</span></div>
+        <div class="ext"><div class="ext-pill" id="ext-ledger"><svg class="ico" width="15" height="15" viewBox="0 0 24 24"><use href="#i-wrench"/></svg><span>Points ledger</span></div></div>
+      </div>
+
+      <div class="lane off">
+        <div class="svc" id="svc-gw"><div class="svc-row"><div class="tile off">GW</div><div class="svc-name">Gift Wrapping</div></div>
+          <span class="badge off">Not needed</span></div>
+        <div class="ext"><div class="ext-pill" id="ext-pack"><svg class="ico" width="15" height="15" viewBox="0 0 24 24"><use href="#i-wrench"/></svg><span>Packaging queue</span></div></div>
+      </div>
+    </div>
+    </section>
+
+    <!-- LEGEND -->
+    <div class="legend">
+      <span><i class="sw sw-actor"></i>Customer</span>
+      <span><i class="sw sw-core"></i>Orchestrator components</span>
+      <span><i class="sw sw-svc"></i>Domain service</span>
+      <span><i class="sw sw-ext"></i>External system the service uses</span>
+      <span><svg width="22" height="4"><line x1="0" y1="2" x2="22" y2="2" stroke="#8EA2FF" stroke-width="2" stroke-dasharray="5 3"/></svg>Triggered now</span>
+    </div>
+  </main>
+
+  <!-- icon defs (outline, 24-unit, Lucide-like) -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="#A9ADD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    </symbol>
+  </svg>
+</div>
+
+<script>
+const WIRES = [
+  ["actor", "core"],
+  ["core", "svc-cs"], ["core", "svc-in"], ["core", "svc-ps", "now"], ["core", "svc-sh"],
+  ["core", "svc-lp"], ["core", "svc-gw"],
+  ["svc-cs", "ext-redis"], ["svc-in", "ext-wms"], ["svc-in", "ext-stock"], ["svc-ps", "ext-stripe"],
+  ["svc-sh", "ext-carrier"], ["svc-lp", "ext-ledger"], ["svc-gw", "ext-pack"],
+];
+</script>
+<script>
+/* Draws straight connector lines between diagram boxes, from their real positions.
+   Paste verbatim into a script element after the .screen element, preceded by a
+   script element that declares the connectors:
+
+       const WIRES = [
+         ["actor", "core"],                 // [fromId, toId]
+         ["core", "svc-payment", "now"],    // "now": the one live connector (dashed accent)
+         ["svc-payment", "ext-stripe"],
+       ];
+
+   (This comment must never contain a literal closing script tag: it would end the
+   inline script early.)
+
+   Each line runs from the right edge of the left box to the left edge of the right box.
+   Ends are fanned toward each other (straight across for "now" when the boxes overlap
+   vertically). A wire touching anything inside a `.off` element is dimmed automatically.
+   Needs `<svg class="wires"></svg>` as a child of `.screen`. */
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const PAD = 12;   // keep line ends this far from a box's top/bottom edge
+  const FAN = 0.75; // 1 = start level with the target, 0 = start at the source's center
+
+  function draw() {
+    const screen = document.querySelector(".screen");
+    const svg = screen && screen.querySelector("svg.wires");
+    if (!svg) return;
+    const s = screen.getBoundingClientRect();
+    svg.setAttribute("width", s.width);
+    svg.setAttribute("height", s.height);
+    svg.replaceChildren();
+    const wires = (window.WIRES || (typeof WIRES !== "undefined" ? WIRES : [])).slice()
+      .sort((a, b) => (a[2] === "now") - (b[2] === "now")); // live wire on top
+    const clamp = (v, r) => Math.min(Math.max(v, r.top + PAD), r.bottom - PAD);
+    for (const [from, to, kind] of wires) {
+      const ea = document.getElementById(from), eb = document.getElementById(to);
+      if (!ea || !eb) { console.warn("wires: missing element", from, to); continue; }
+      let a = ea.getBoundingClientRect(), b = eb.getBoundingClientRect();
+      if (b.left < a.left) [a, b] = [b, a];
+      const now = kind === "now";
+      const ca = (a.top + a.bottom) / 2;
+      const yb = clamp((b.top + b.bottom) / 2, b);
+      const ya = clamp(ca + (yb - ca) * (now ? 1 : FAN), a);
+      const yb2 = now ? clamp(ya, b) : yb;
+      const l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", a.right - s.left); l.setAttribute("y1", ya - s.top);
+      l.setAttribute("x2", b.left - s.left);  l.setAttribute("y2", yb2 - s.top);
+      const off = ea.closest(".off") || eb.closest(".off");
+      l.setAttribute("class", now ? "wire-now" : "wire" + (off ? " off" : ""));
+      svg.appendChild(l);
+    }
+  }
+  draw();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+  window.addEventListener("resize", draw);
+})();
+</script>
+</body>
+</html>

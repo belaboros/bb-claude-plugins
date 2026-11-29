@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style kit sample: warm editorial</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    /* sample-only helpers */
+    .swatches { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin-bottom: var(--space-6); }
+    .label { font: var(--weight-medium) var(--text-xs)/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-4); }
+  </style>
+</head>
+<body>
+
+<div class="banner">
+  <span aria-hidden="true">ⓘ</span>
+  <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod at <a href="#">tempor.example</a> incididunt ut labore, or read <a href="#">FAQ</a>.</span>
+</div>
+
+<header class="nav">
+  <a class="nav__brand" href="#">Lorem</a>
+  <ul class="nav__links">
+    <li><a href="#">Ipsum Academy</a></li>
+    <li><a href="#">Courses</a></li>
+    <li><a href="#">Sign In</a></li>
+  </ul>
+</header>
+
+<main>
+  <div class="container">
+    <section class="hero">
+      <div>
+        <nav class="breadcrumb"><a href="#">Ipsum Academy</a> / <a href="#">Courses</a></nav>
+        <h1>Lorem 101</h1>
+        <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#">Register &nbsp;|&nbsp; FREE</a>
+          <button class="btn btn--icon" aria-label="Bookmark">☐</button>
+        </div>
+        <p class="meta">Already registered? <a href="#">Sign In</a></p>
+      </div>
+      <div class="hero__art" role="img" aria-label="Illustration placeholder"></div>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <p class="label">Colors</p>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-bg)"></div><div class="swatch__label">bg<br><code>#FAF9F5</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-surface)"></div><div class="swatch__label">surface<br><code>#F0EEE6</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-surface-raised)"></div><div class="swatch__label">surface-raised<br><code>#FFFFFF</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-border)"></div><div class="swatch__label">border<br><code>#D1CFCA</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-border-strong)"></div><div class="swatch__label">border-strong<br><code>#B0AEA5</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-text)"></div><div class="swatch__label">text / primary<br><code>#141413</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-text-secondary)"></div><div class="swatch__label">text-secondary<br><code>#4D4D4D</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-text-muted)"></div><div class="swatch__label">text-muted<br><code>#87867F</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-primary-hover)"></div><div class="swatch__label">primary-hover<br><code>#3D3D3A</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-accent)"></div><div class="swatch__label">accent<br><code>#E3DACC</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-info)"></div><div class="swatch__label">info<br><code>#0164CC</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-success)"></div><div class="swatch__label">success*<br><code>#5B7A4F</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-warning)"></div><div class="swatch__label">warning*<br><code>#B8862F</code></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:var(--color-danger)"></div><div class="swatch__label">danger*<br><code>#B5483B</code></div></div>
+      </div>
+      <p class="meta" style="margin-top:var(--space-4)">* derived, not present on the source page</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <p class="label">Typography</p>
+      <h1>Heading one</h1>
+      <h2>Heading two, lorem ipsum</h2>
+      <h3>Heading three</h3>
+      <h4>Heading four</h4>
+      <h5>Heading five</h5>
+      <h6>Heading six</h6>
+      <p class="lead">Lead paragraph. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+      <p>Body copy is a serif at 20 px. Lorem ipsum dolor sit amet, <a href="#">consectetur adipiscing</a> elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Use <code>inline code</code> sparingly.</p>
+      <ul>
+        <li>Lorem ipsum dolor sit amet</li>
+        <li>Consectetur adipiscing elit</li>
+        <li>Sed do eiusmod tempor</li>
+      </ul>
+      <blockquote>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</blockquote>
+<pre><code>const lorem = ipsum("dolor");
+console.log(lorem.sit(amet));</code></pre>
+      <p class="meta">Meta text: lorem ipsum, 14 px, muted.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="label">Buttons</p>
+      <div class="row">
+        <button class="btn btn--primary">Primary</button>
+        <button class="btn btn--secondary">Secondary</button>
+        <button class="btn btn--ghost">Ghost link</button>
+        <button class="btn btn--icon" aria-label="Bookmark">☐</button>
+        <button class="btn btn--primary" disabled>Disabled</button>
+      </div>
+      <div class="row">
+        <button class="btn btn--primary btn--sm">Small</button>
+        <button class="btn btn--primary">Default</button>
+        <button class="btn btn--primary btn--lg">Large</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <div>
+          <p class="label">Form</p>
+          <div class="field"><label for="n">Full name</label><input id="n" placeholder="Lorem Ipsum"><span class="field__hint">As it should appear on the certificate.</span></div>
+          <div class="field field--error"><label for="e">Email</label><input id="e" value="lorem@"><span class="field__error">Enter a valid email address.</span></div>
+          <div class="field"><label for="s">Role</label><select id="s"><option>Dolor sit</option><option>Amet</option></select></div>
+          <div class="field"><label for="t">Message</label><textarea id="t" rows="3">Lorem ipsum dolor sit amet.</textarea></div>
+          <label class="check"><input type="checkbox" checked> Lorem ipsum updates</label>
+        </div>
+        <div>
+          <p class="label">Panel with lined list</p>
+          <div class="card">
+            <h3 class="card__title">Curriculum</h3>
+            <h4>Lorem ipsum</h4>
+            <ul class="list-lines">
+              <li>What is lorem?</li>
+              <li>Your first dolor sit amet</li>
+              <li>Getting better results</li>
+            </ul>
+            <h4>Consectetur adipiscing</h4>
+            <ul class="list-lines">
+              <li>Introduction to ipsum</li>
+              <li>Working with dolor</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="label">Cards</p>
+      <div class="grid">
+        <div class="card"><span class="badge">Course</span><h3 class="card__title" style="margin-top:var(--space-4)">Lorem ipsum</h3><p class="sans" style="font-size:var(--text-base)">Dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p><a class="btn btn--secondary btn--sm" href="#">Start</a></div>
+        <div class="card"><span class="badge badge--dark">New</span><h3 class="card__title" style="margin-top:var(--space-4)">Dolor sit</h3><p class="sans" style="font-size:var(--text-base)">Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p><a class="btn btn--secondary btn--sm" href="#">Start</a></div>
+        <div class="card"><span class="badge badge--accent">Free</span><h3 class="card__title" style="margin-top:var(--space-4)">Amet elit</h3><p class="sans" style="font-size:var(--text-base)">Duis aute irure dolor in reprehenderit in voluptate velit.</p><a class="btn btn--secondary btn--sm" href="#">Start</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="label">Table</p>
+      <table class="table">
+        <thead><tr><th>Lesson</th><th>Duration</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Lorem ipsum dolor</td><td>12 min</td><td><span class="badge badge--dark">Done</span></td></tr>
+          <tr><td>Sit amet consectetur</td><td>8 min</td><td><span class="badge">In progress</span></td></tr>
+          <tr><td>Adipiscing elit</td><td>15 min</td><td><span class="badge">Not started</span></td></tr>
+        </tbody>
+      </table>
+
+      <p class="label">Alerts</p>
+      <div class="alert alert--info">Info: lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+      <div class="alert alert--success">Success: sed do eiusmod tempor incididunt ut labore.</div>
+      <div class="alert alert--warning">Warning: ut enim ad minim veniam, quis nostrud.</div>
+      <div class="alert alert--danger">Danger: duis aute irure dolor in reprehenderit.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <h2>Lorem and Ipsum</h2>
+      <div class="accordion">
+        <details><summary>What is lorem and why am I dolor sit amet?</summary><p>Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></details>
+        <details><summary>What information does ipsum collect?</summary><p>Ut enim ad minim veniam.</p></details>
+        <details><summary>Is lorem secure? Where is my dolor stored?</summary><p>Duis aute irure dolor in reprehenderit.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <a class="nav__brand" href="#">Lorem</a>
+    <div class="footer__bottom"><span>© 2026 Lorem Ipsum</span><span><a href="#">Privacy</a> &nbsp; <a href="#">Terms</a></span></div>
+  </div>
+</footer>
+
+</body>
+</html>

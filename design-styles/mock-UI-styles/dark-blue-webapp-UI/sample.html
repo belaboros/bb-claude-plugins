@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShopNova – Step 4</title>
+<style>
+:root{
+  --bg-0:#0A0C24; --bg-1:#0E1030; --bg-2:#14163A; --bg-3:#0C0E26; --bg-active:#1B2258;
+  --header:#161843; --line:#262A5E; --line-soft:#1E2150; --chip:#23264F; --conn:#34387A;
+  --text-hi:#F3F4FF; --text:#D5D8F0; --text-mid:#A9ADD0; --text-lo:#8A8EB8; --text-off:#4A4E78;
+  --accent:#8EA2FF; --accent-glow:rgba(142,162,255,.35); --core:#6F6BE8; --core-icon:#7C5CFF;
+  --user:#2F7FE6; --success:#4ADE80; --success-bg:#173F2E; --success-fg:#6EE7A0;
+  --info-bg:#262E6E; --info-fg:#A5B4FC; --warn:#F5B455; --danger:#F87171;
+  --font:"Segoe UI",Inter,system-ui,sans-serif;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg-0);font-family:var(--font);color:var(--text);}
+.screen{width:924px;height:728px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 30% 0%,#1A1C4A 0%,var(--bg-0) 60%);}
+.abs{position:absolute;}
+ 
+/* header */
+.header{left:0;top:0;width:924px;height:106px;
+  background:linear-gradient(180deg,#191B4A 0%,#12143A 100%);border-bottom:1px solid #23265A;}
+.pill-step{left:14px;top:17px;background:var(--accent);color:#0B0E2E;font:600 13px var(--font);
+  padding:3px 11px;border-radius:999px;}
+.title{left:100px;top:11px;font:600 20px var(--font);color:var(--text-hi);}
+.subtitle{left:100px;top:42px;width:800px;font:400 16px/1.45 var(--font);color:var(--text-mid);}
+ 
+/* frame */
+.frame{left:14px;top:122px;width:896px;height:592px;background:var(--bg-1);
+  border:1px solid var(--line);border-radius:14px;}
+.colhdr{top:138px;font:700 13px var(--font);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text);transform:translateX(-50%);white-space:nowrap;}
+ 
+/* user */
+.user{left:16px;top:318px;width:122px;height:222px;background:var(--bg-3);
+  border:1.5px solid var(--accent);border-radius:12px;text-align:center;padding:14px 8px;}
+.avatar{width:40px;height:40px;border-radius:50%;margin:0 auto 8px;
+  background:radial-gradient(circle at 35% 30%,#5A9BF0 0%,var(--user) 60%,#2468C4 100%);
+  color:#fff;font:700 14px/40px var(--font);}
+ 
+.uname{font:600 15px var(--font);color:var(--text-hi);}
+.uvia{font:400 13.5px/1.35 var(--font);color:var(--text-mid);margin-top:4px;}
+.user .chip{margin-top:10px;text-align:left;}
+ 
+/* core */
+.core{left:158px;top:206px;width:298px;height:440px;background:var(--bg-2);
+  border:2px solid var(--core);border-radius:16px;}
+.core-head{left:14px;top:14px;display:flex;align-items:center;gap:10px;font:600 17px var(--font);color:var(--text-hi);}
+.core-icon{width:32px;height:32px;border-radius:8px;background:var(--core-icon);display:flex;align-items:center;justify-content:center;}
+.sub{width:131px;background:var(--bg-3);border:1px solid var(--line-soft);border-radius:10px;padding:12px;}
+.sub.hl{border:1.5px solid var(--accent);background:#10133A;}
+.sub h4{margin:0 0 6px;font:600 15.5px var(--font);color:var(--text-hi);}
+.sub.hl h4{color:var(--success);}
+.sub p{margin:0;font:400 13.5px/1.4 var(--font);color:var(--text-mid);}
+.sub .chip{position:absolute;left:12px;right:12px;bottom:12px;}
+ 
+/* chip */
+.chip{background:var(--chip);color:var(--text-hi);font:500 12.5px/1.35 var(--mono);padding:6px 9px;border-radius:6px;}
+ 
+/* lanes */
+.lane{left:488px;width:410px;background:var(--bg-2);border-radius:12px;}
+.lane.off{opacity:.35;}
+.agent{position:absolute;left:4px;top:4px;bottom:4px;width:186px;background:var(--bg-3);
+  border:1px solid var(--line);border-radius:10px;padding:9px 12px;}
+.agent.active{background:var(--bg-active);border:1.5px solid var(--accent);
+  box-shadow:0 0 0 1px var(--accent),0 0 18px var(--accent-glow);}
+.arow{display:flex;align-items:center;gap:10px;}
+.tile{width:30px;height:30px;border-radius:6px;font:700 12px/30px var(--font);text-align:center;}
+.tile.done{background:var(--success-bg);color:var(--success-fg);}
+.tile.work{background:#3B57D9;color:#fff;}
+.tile.eng{background:#2A2D4A;color:var(--text-mid);}
+.tile.off{background:#1E2040;color:var(--text-off);}
+.aname{font:600 16px var(--font);color:var(--text-hi);white-space:nowrap;}
+.lane.off .aname{color:var(--text-mid);}
+.badge{display:inline-block;margin-top:6px;font:700 11px var(--font);letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 6px;border-radius:4px;}
+.badge.working{background:var(--accent);color:#0B0E2E;}
+.badge.done{background:var(--success-bg);color:var(--success-fg);}
+ 
+
+.badge.engaged{background:var(--info-bg);color:var(--info-fg);}
+.badge.off{color:var(--text-off);padding-left:0;}
+.agent .chip{margin-top:6px;padding:4px 8px;}
+ 
+.tools{position:absolute;left:248px;right:12px;top:0;bottom:0;display:flex;flex-direction:column;
+  justify-content:center;gap:5px;}
+.tool{height:34px;background:var(--bg-1);border:1px solid var(--line);border-radius:999px;
+  display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;
+  font:400 14px var(--font);color:var(--text);white-space:nowrap;overflow:hidden;}
+.tools.two .tool{height:30px;}
+ 
+/* legend */
+.legend{left:30px;top:688px;display:flex;gap:22px;font:400 12.5px var(--font);color:var(--text-lo);}
+.legend span{display:flex;align-items:center;gap:7px;}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;}
+</style>
+</head>
+<body>
+<div class="screen">
+ 
+  <!-- HEADER -->
+  <div class="abs header"></div>
+  <div class="abs pill-step">Step 4</div>
+  <div class="abs title">Payment Service authorizes the card</div>
+  <div class="abs subtitle">Inventory has reserved the items. The orchestrator now asks the Payment Service
+    to authorize €149.90; the fraud check runs on the same call before money is held.</div>
+ 
+  <!-- FRAME -->
+  <div class="abs frame"></div>
+  <div class="abs colhdr" style="left:77px">Customer</div>
+  <div class="abs colhdr" style="left:307px">Order Orchestrator</div>
+  <div class="abs colhdr" style="left:585px">Domain Services</div>
+  <div class="abs colhdr" style="left:810px">External Systems</div>
+ 
+  <!-- CONNECTORS -->
+  <svg class="abs" style="left:0;top:0" width="924" height="728">
+    <g stroke="var(--conn)" stroke-width="1.5" fill="none">
+      <!-- user -> core -->
+ 
+
+      <line x1="138" y1="429" x2="158" y2="429"/>
+      <!-- core -> services -->
+      <line x1="456" y1="240" x2="492" y2="205"/>
+      <line x1="456" y1="300" x2="492" y2="287"/>
+      <line x1="456" y1="470" x2="492" y2="473"/>
+      <!-- services -> tools -->
+      <line x1="678" y1="205" x2="736" y2="205"/>
+      <line x1="678" y1="282" x2="736" y2="270"/>
+      <line x1="678" y1="292" x2="736" y2="305"/>
+      <line x1="682" y1="380" x2="736" y2="380"/>
+      <line x1="678" y1="473" x2="736" y2="473"/>
+      <g opacity=".35">
+        <line x1="456" y1="600" x2="492" y2="555"/>
+        <line x1="456" y1="630" x2="492" y2="637"/>
+        <line x1="678" y1="555" x2="736" y2="555"/>
+        <line x1="678" y1="637" x2="736" y2="637"/>
+      </g>
+    </g>
+    <!-- triggered now -->
+    <line x1="456" y1="380" x2="490" y2="380" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"/>
+  </svg>
+ 
+  <!-- USER -->
+  <div class="abs user">
+    <div class="avatar">LH</div>
+    <div class="uname">Lena Hofmann</div>
+    <div class="uvia">via ShopNova web app</div>
+    <div class="chip">▶ place order #A-20931</div>
+  </div>
+ 
+  <!-- CORE -->
+  <div class="abs core">
+    <div class="abs core-head">
+      <div class="core-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.6">
+ 
+          <circle cx="4" cy="4" r="2"/>
+          <circle cx="14" cy="4" r="2"/>
+          <circle cx="4" cy="14" r="2"/>
+          <circle cx="14" cy="14" r="2"/>
+          <circle cx="9" cy="9" r="1.6"/>
+          <path d="M5.5 5.5 7.8 7.8M12.5 5.5 10.2 7.8M5.5 12.5 7.8 10.2M12.5 12.5 10.2 10.2"/>
+        </svg>
+      </div>
+      Order Orchestrator
+    </div>
+    <div class="abs sub hl" style="left:12px;top:60px;height:176px">
+      <h4>Saga Manager</h4><p>Runs steps · rolls back on failure</p>
+      <div class="chip">step 4/7 → Payment</div>
+    </div>
+    <div class="abs sub" style="left:153px;top:60px;height:176px">
+      <h4>Cart Validator</h4><p>Prices · vouchers · limits</p>
+    </div>
+    <div class="abs sub hl" style="left:12px;top:246px;height:176px">
+      <h4>Policy Gate</h4><p>Fraud rules · spend limits · audit</p>
+      <div class="chip">risk score 0.12 ✓</div>
+    </div>
+    <div class="abs sub" style="left:153px;top:246px;height:176px">
+      <h4>Event Log</h4><p>Every hop · replayable</p>
+    </div>
+  </div>
+ 
+  <!-- LANES -->
+  <div class="abs lane" style="top:168px;height:74px">
+    <div class="agent"><div class="arow"><div class="tile done">CS</div><div class="aname">Cart Service</div></div>
+      <span class="badge done">Done</span></div>
+    <div class="tools"><div class="tool"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A9ADD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg> Redis cache</div></div>
+  </div>
+
+
+
+
+  <div class="abs lane" style="top:250px;height:74px">
+    <div class="agent"><div class="arow"><div class="tile done">IN</div><div class="aname">Inventory</div></div>
+      <span class="badge done">Done</span></div>
+    <div class="tools two"><div class="tool"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A9ADD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg> Warehouse WMS</div><div class="tool"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A9ADD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg> Stock DB</div></div>
+  </div>
+ 
+  <div class="abs lane" style="top:332px;height:96px">
+    <div class="agent active"><div class="arow"><div class="tile work">PS</div><div class="aname">Payment Service</div></div>
+      <span class="badge working">Working</span>
+      <div class="chip">▶ payment.authorize</div></div>
+    <div class="tools"><div class="tool"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A9ADD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    </svg> Stripe gateway</div></div>
+  </div>
+ 
+  <div class="abs lane" style="top:436px;height:74px">
+    <div class="agent"><div class="arow"><div class="tile eng">SH</div><div class="aname">Shipping</div></div>
+      <span class="badge engaged">Engaged</span></div>
+    <div class="tools"><div class="tool"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A9ADD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    </svg> Carrier API</div></div>
+  </div>
+ 
+  <div class="abs lane off" style="top:518px;height:74px">
+    <div class="agent"><div class="arow"><div class="tile off">LP</div><div class="aname">Loyalty Points</div></div>
+      <span class="badge off">Not needed</span></div>
+    <div class="tools"><div class="tool"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A9ADD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    </svg> Points ledger</div></div>
+  </div>
+
+
+
+  <div class="abs lane off" style="top:600px;height:74px">
+    <div class="agent"><div class="arow"><div class="tile off">GW</div><div class="aname">Gift Wrapping</div></div>
+      <span class="badge off">Not needed</span></div>
+    <div class="tools"><div class="tool"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A9ADD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    </svg> Packaging qu…</div></div>
+  </div>
+ 
+  <!-- LEGEND -->
+  <div class="abs legend">
+    <span><i class="sw" style="background:var(--user)"></i>Customer</span>
+    <span><i class="sw" style="border:1.5px solid var(--core)"></i>Orchestrator components</span>
+    <span><i class="sw" style="border:1px solid var(--line);background:var(--bg-3)"></i>Domain service</span>
+    <span><i class="sw" style="background:var(--bg-2)"></i>External system the service uses</span>
+    <span><svg width="22" height="4"><line x1="0" y1="2" x2="22" y2="2" stroke="#8EA2FF" stroke-width="2" stroke-dasharray="5 3"/></svg>Triggered now</span>
+  </div>
+</div>
+</body>
+</html>
+ 

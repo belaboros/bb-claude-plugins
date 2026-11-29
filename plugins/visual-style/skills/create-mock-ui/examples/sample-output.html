@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northwind Ops – Step 3</title>
+<style>
+/* dark-blue-webapp-UI: tokens and components for mock screens.
+   Components marked (sample) are taken from sample.html; (derived) ones extend the
+   style to screen types the sample does not show, using the same tokens and rules.
+   Generated mocks paste this file into a <style> block so they stay single-file. */
+
+:root{
+  /* surfaces */
+  --bg-0:#0A0C24; --bg-1:#0E1030; --bg-2:#14163A; --bg-3:#0C0E26; --bg-active:#1B2258;
+  --header:#161843; --chip:#23264F;
+  /* lines */
+  --line:#262A5E; --line-soft:#1E2150; --conn:#34387A;
+  /* text */
+  --text-hi:#F3F4FF; --text:#D5D8F0; --text-mid:#A9ADD0; --text-lo:#8A8EB8; --text-off:#4A4E78;
+  /* accents and states */
+  --accent:#8EA2FF; --accent-glow:rgba(142,162,255,.35); --accent-ink:#0B0E2E;
+  --core:#6F6BE8; --core-icon:#7C5CFF; --user:#2F7FE6; --work:#3B57D9;
+  --success:#4ADE80; --success-bg:#173F2E; --success-fg:#6EE7A0;
+  --info-bg:#262E6E; --info-fg:#A5B4FC;
+  --warn:#F5B455; --warn-bg:#3D2E17; --danger:#F87171; --danger-bg:#3F1D25;
+  /* type */
+  --font:"Segoe UI",Inter,system-ui,sans-serif;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,monospace;
+  /* shape and spacing */
+  --r-xs:4px; --r-sm:6px; --r-md:10px; --r-lg:12px; --r-xl:14px; --r-2xl:16px; --r-pill:999px;
+  --gap-1:4px; --gap-2:8px; --gap-3:12px; --gap-4:16px; --gap-5:22px;
+  /* canvas */
+  --screen-w:924px; --screen-h:728px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg-0);font-family:var(--font);color:var(--text);}
+
+/* ---------- canvas (sample) ---------- */
+.screen{width:var(--screen-w);height:var(--screen-h);position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 30% 0%,#1A1C4A 0%,var(--bg-0) 60%);}
+.abs{position:absolute;}
+
+/* ---------- header band (sample) ---------- */
+.header{display:flex;gap:18px;align-items:flex-start;padding:11px 24px 14px 14px;
+  background:linear-gradient(180deg,#191B4A 0%,#12143A 100%);border-bottom:1px solid #23265A;}
+.step-pill{flex:none;margin-top:6px;background:var(--accent);color:var(--accent-ink);
+  font:600 13px var(--font);padding:3px 11px;border-radius:var(--r-pill);}
+.title{margin:0;font:600 20px var(--font);color:var(--text-hi);}
+.subtitle{margin:6px 0 0;max-width:800px;font:400 16px/1.45 var(--font);color:var(--text-mid);}
+
+/* ---------- frame and column labels (sample) ---------- */
+.frame{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-xl);}
+.col-label{font:700 13px var(--font);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text);white-space:nowrap;}
+
+/* ---------- cards (sample) ---------- */
+.card{position:relative;background:var(--bg-3);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:9px 12px;}
+.card.soft{border-color:var(--line-soft);}
+.card.hl{background:#10133A;border:1.5px solid var(--accent);}
+.card.active{background:var(--bg-active);border:1.5px solid var(--accent);
+  box-shadow:0 0 0 1px var(--accent),0 0 18px var(--accent-glow);}
+.card-title{margin:0 0 6px;font:600 15.5px var(--font);color:var(--text-hi);}
+.card.hl .card-title.ok{color:var(--success);}
+.card-text{margin:0;font:400 13.5px/1.4 var(--font);color:var(--text-mid);}
+.card-name{font:600 16px var(--font);color:var(--text-hi);white-space:nowrap;}
+.row{display:flex;align-items:center;gap:10px;}
+
+/* core container: the one central system on the screen */
+.core{background:var(--bg-2);border:2px solid var(--core);border-radius:var(--r-2xl);padding:14px 12px;}
+.core-head{display:flex;align-items:center;gap:10px;font:600 17px var(--font);color:var(--text-hi);}
+.icon-box{width:32px;height:32px;border-radius:8px;background:var(--core-icon);
+  display:flex;align-items:center;justify-content:center;flex:none;}
+
+/* person card */
+.person{background:var(--bg-3);border:1.5px solid var(--accent);border-radius:var(--r-lg);
+  text-align:center;padding:14px 8px;}
+.avatar{width:40px;height:40px;border-radius:50%;margin:0 auto 8px;
+  background:radial-gradient(circle at 35% 30%,#5A9BF0 0%,var(--user) 60%,#2468C4 100%);
+  color:#fff;font:700 14px/40px var(--font);text-align:center;}
+.person-name{font:600 15px var(--font);color:var(--text-hi);}
+.person-via{font:400 13.5px/1.35 var(--font);color:var(--text-mid);margin-top:4px;}
+
+/* ---------- small parts (sample) ---------- */
+.tile{width:30px;height:30px;border-radius:var(--r-sm);font:700 12px/30px var(--font);
+  text-align:center;flex:none;}
+.tile.done{background:var(--success-bg);color:var(--success-fg);}
+.tile.work{background:var(--work);color:#fff;}
+.tile.eng{background:#2A2D4A;color:var(--text-mid);}
+.tile.off{background:#1E2040;color:var(--text-off);}
+
+.badge{display:inline-block;white-space:nowrap;font:700 11px var(--font);letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 6px;border-radius:var(--r-xs);}
+.badge.working{background:var(--accent);color:var(--accent-ink);}
+.badge.done{background:var(--success-bg);color:var(--success-fg);}
+.badge.engaged{background:var(--info-bg);color:var(--info-fg);}
+.badge.warn{background:var(--warn-bg);color:var(--warn);}       /* derived */
+.badge.error{background:var(--danger-bg);color:var(--danger);}  /* derived */
+.badge.off{color:var(--text-off);padding-left:0;}
+
+.chip{background:var(--chip);color:var(--text-hi);font:500 12.5px/1.35 var(--mono);
+  padding:6px 9px;border-radius:var(--r-sm);}
+
+.pill{height:34px;background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-pill);
+  display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;
+  font:400 14px var(--font);color:var(--text);white-space:nowrap;overflow:hidden;}
+.pill svg{flex:none;stroke:var(--text-mid);}
+
+/* lane: a row grouping one item with what it uses */
+.lane{background:var(--bg-2);border-radius:var(--r-lg);padding:4px;}
+.off{opacity:.35;}
+.off .card-name{color:var(--text-mid);}
+
+/* connectors: put on <line>/<path> inside an absolutely positioned <svg> */
+.conn{stroke:var(--conn);stroke-width:1.5;fill:none;}
+.conn-now{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4;fill:none;}
+
+/* legend */
+.legend{display:flex;gap:var(--gap-5);font:400 12.5px var(--font);color:var(--text-lo);}
+.legend span{display:flex;align-items:center;gap:7px;}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;}
+
+/* ---------- derived: generic web-app parts in the same style ---------- */
+.sidebar{background:var(--bg-1);border-right:1px solid var(--line);padding:var(--gap-4) var(--gap-3);}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-sm);
+  font:500 14px var(--font);color:var(--text-mid);}
+.nav-item svg{stroke:currentColor;flex:none;}
+.nav-item.current{background:var(--bg-active);color:var(--text-hi);box-shadow:inset 2px 0 0 var(--accent);}
+.nav-section{margin:var(--gap-4) 10px 6px;font:700 11px var(--font);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--text-lo);}
+
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:var(--r-sm);
+  font:600 13px var(--font);border:1px solid var(--line);background:var(--bg-2);color:var(--text);}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.btn.ghost{background:transparent;}
+
+.input{height:32px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:var(--r-sm);
+  background:var(--bg-3);border:1px solid var(--line);font:400 13.5px var(--font);color:var(--text-lo);}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);}
+.tab{padding:8px 12px;font:500 13.5px var(--font);color:var(--text-mid);border-bottom:2px solid transparent;margin-bottom:-1px;}
+.tab.current{color:var(--text-hi);border-bottom-color:var(--accent);}
+
+.stat{background:var(--bg-2);border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:12px 14px;}
+.stat-label{font:700 11px var(--font);letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;color:var(--text-lo);}
+.stat-value{margin-top:6px;font:600 24px var(--font);color:var(--text-hi);}
+.stat-note{margin-top:2px;font:400 12.5px var(--font);color:var(--text-mid);}
+.stat-note.up{color:var(--success-fg);} .stat-note.down{color:var(--danger);}
+
+.table{width:100%;border-collapse:collapse;font:400 13.5px var(--font);}
+.table th{white-space:nowrap;text-align:left;padding:8px 12px;font:700 11px var(--font);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text-lo);border-bottom:1px solid var(--line);}
+.table td{white-space:nowrap;padding:9px 12px;color:var(--text);border-bottom:1px solid var(--line-soft);}
+.table tr.current td{background:var(--bg-active);}
+.table td.mono{font:500 12.5px var(--mono);color:var(--text-hi);}
+
+.bar{height:6px;border-radius:var(--r-pill);background:var(--chip);overflow:hidden;}
+.bar > i{display:block;height:100%;background:var(--accent);border-radius:inherit;}
+.bar.ok > i{background:var(--success);}
+
+/* ---------- screen-specific layout ---------- */
+.body{position:absolute;left:0;right:0;top:106px;bottom:0;display:grid;grid-template-columns:160px 1fr 218px;}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 10px;font:600 15px var(--font);color:var(--text-hi);}
+.brand .icon-box{width:26px;height:26px;border-radius:7px;}
+.oncall{margin:4px 4px 0;padding:10px;text-align:left;display:flex;gap:10px;align-items:center;}
+.oncall .avatar{width:30px;height:30px;margin:0;font:700 11px/30px var(--font);}
+.oncall .person-name{font-size:13.5px;}
+.oncall .person-via{font-size:12px;margin-top:2px;}
+.main{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.stat{padding:12px;}
+.stat .bar{margin-top:9px;}
+.chart{padding:10px 14px 8px;}
+.chart .row{justify-content:space-between;}
+.chart svg{display:block;margin-top:6px;}
+.axis{font:400 11px var(--font);fill:var(--text-lo);}
+.toolbar{display:flex;align-items:flex-end;justify-content:space-between;}
+.toolbar .tabs{flex:1;border-bottom:none;}
+.toolbar .actions{display:flex;gap:8px;padding-bottom:6px;}
+.frame.table-wrap{padding:4px 4px 0;overflow:hidden;}
+.table tr:last-child td{border-bottom:none;}
+.table td .badge{vertical-align:1px;}
+.arrow{color:var(--text-lo);}
+.err-hi{color:var(--danger);font-weight:600;}
+.err-mid{color:var(--warn);}
+.runbook{display:flex;align-items:center;gap:12px;}
+.runbook .card-text{flex:1;}
+.side{background:var(--bg-1);border-left:1px solid var(--line);padding:14px 12px;display:flex;flex-direction:column;gap:8px;}
+.side .col-label{margin:0 2px 4px;}
+.ev{padding:8px 10px;}
+.ev .row{gap:8px;justify-content:space-between;}
+.ev time{font:500 12px var(--mono);color:var(--text-lo);}
+.ev .card-text{margin-top:5px;font-size:13px;}
+.ev.active time{color:var(--text-hi);}
+.ev .chip{margin-top:7px;padding:4px 8px;font-size:12px;}
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <!-- HEADER -->
+  <header class="abs header" style="left:0;right:0;top:0;height:106px">
+    <span class="step-pill">Step 3</span>
+    <div>
+      <h1 class="title">On-call engineer rolls back checkout-api</h1>
+      <p class="subtitle">Error rate on checkout-api jumped to 7.8% after release v2.14.0. Maya Chen confirms
+        the rollback to v2.13.2; traffic drains from the bad pods first.</p>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <div class="brand">
+        <div class="icon-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        Northwind Ops
+      </div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</div>
+      <div class="nav-item current"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Incidents</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>Deployments</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>Services</div>
+      <div class="nav-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Runbooks</div>
+      <div class="nav-section">On call</div>
+      <div class="person oncall">
+        <div class="avatar">MC</div>
+        <div><div class="person-name">Maya Chen</div><div class="person-via">EU primary</div></div>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="stats">
+        <div class="stat"><div class="stat-label">Error rate</div><div class="stat-value">7.8%</div><div class="stat-note down">+6.9 pts</div></div>
+        <div class="stat"><div class="stat-label">p95 latency</div><div class="stat-value">1.42 s</div><div class="stat-note down">+880 ms</div></div>
+        <div class="stat"><div class="stat-label">Affected orders</div><div class="stat-value">312</div><div class="stat-note">since 14:02</div></div>
+        <div class="stat"><div class="stat-label">Rollback</div><div class="stat-value">40%</div><div class="bar"><i style="width:40%"></i></div></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs"><span class="tab current">Services</span><span class="tab">Alerts</span><span class="tab">Logs</span></div>
+        <div class="actions"><span class="btn ghost">Page team</span><span class="btn primary">Rollback</span></div>
+      </div>
+
+      <div class="frame table-wrap">
+        <table class="table">
+          <tr><th>Service</th><th>Version</th><th>Status</th><th>Error rate</th></tr>
+          <tr class="current"><td>checkout-api</td><td class="mono">v2.14.0 <span class="arrow">→</span> v2.13.2</td><td><span class="badge working">Rolling back</span></td><td class="err-hi">7.8%</td></tr>
+          <tr><td>payment-svc</td><td class="mono">v5.3.1</td><td><span class="badge warn">Degraded</span></td><td class="err-mid">2.1%</td></tr>
+          <tr><td>cart-svc</td><td class="mono">v3.9.0</td><td><span class="badge done">Healthy</span></td><td>0.2%</td></tr>
+          <tr><td>inventory-svc</td><td class="mono">v4.0.4</td><td><span class="badge done">Healthy</span></td><td>0.1%</td></tr>
+          <tr><td>search-svc</td><td class="mono">v1.22.0</td><td><span class="badge done">Healthy</span></td><td>0.0%</td></tr>
+        </table>
+      </div>
+
+      <div class="card hl runbook">
+        <div class="tile work">RB</div>
+        <p class="card-text"><b style="color:var(--text-hi);font-weight:600">Runbook 2/4</b> · drain pods · shift traffic</p>
+        <span class="chip">canary 0% → 100%</span>
+      </div>
+      <div class="frame chart">
+        <div class="row"><span class="col-label">Error rate · last 30 min</span>
+          <span class="legend"><span><i class="sw" style="background:var(--danger)"></i>checkout-api</span><span><i class="sw" style="background:var(--conn)"></i>other services</span></span></div>
+        <svg width="100%" height="86" viewBox="0 0 488 86" preserveAspectRatio="none">
+          <g stroke="var(--line-soft)" stroke-width="1"><line x1="26" y1="6" x2="488" y2="6"/><line x1="26" y1="36" x2="488" y2="36"/><line x1="26" y1="66" x2="488" y2="66"/></g>
+          <text class="axis" x="0" y="10">8%</text><text class="axis" x="0" y="40">4%</text><text class="axis" x="0" y="70">0%</text>
+          <text class="axis" x="26" y="84">13:46</text><text class="axis" x="250" y="84">14:02 deploy</text><text class="axis" x="456" y="84">14:16</text>
+          <line x1="274" y1="6" x2="274" y2="72" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <polyline points="26,65 76,66 124,64 172,65 220,66 274,65 306,62 336,53 364,36 392,22 420,13 440,10 458,16 478,25" fill="none" stroke="var(--danger)" stroke-width="2"/>
+          <polyline points="26,66 76,65 124,66 172,66 220,65 274,66 306,65 336,64 364,61 392,58 420,57 440,58 458,59 478,60" fill="none" stroke="var(--conn)" stroke-width="2"/>
+          <circle cx="478" cy="25" r="3.5" fill="var(--danger)"/>
+        </svg>
+      </div>
+    </main>
+
+    <!-- TIMELINE -->
+    <aside class="side">
+      <div class="col-label">Timeline</div>
+      <div class="card ev"><div class="row"><time>14:02</time><span class="badge done">Done</span></div>
+        <p class="card-text">Deploy v2.14.0 rolled out</p></div>
+      <div class="card ev"><div class="row"><time>14:09</time><span class="badge error">Alert</span></div>
+        <p class="card-text">5xx &gt; 5% on checkout-api</p></div>
+      <div class="card ev"><div class="row"><time>14:11</time><span class="badge done">Done</span></div>
+        <p class="card-text">Maya Chen acknowledged</p></div>
+      <div class="card ev active"><div class="row"><time>14:14</time><span class="badge working">Working</span></div>
+        <p class="card-text">Rollback to v2.13.2 started</p>
+        <div class="chip">▶ deploy.rollback checkout-api</div></div>
+      <div class="card ev off"><div class="row"><time>later</time><span class="badge off">Not yet</span></div>
+        <p class="card-text">Post-mortem draft</p></div>
+    </aside>
+
+  </div>
+</div>
+</body>
+</html>

@@ -12,7 +12,15 @@ My personal Claude Code plugin marketplace: skills and commands for pet-project 
 
 ## Install
 
-Add the marketplace once (user level):
+Install or upgrade all plugins in `~/.claude` (user scope) to the latest version on GitHub:
+
+```bash
+./upgrade-to-latest-bb-claude-plugins.sh
+```
+
+It adds the marketplace if it's missing, refreshes it, installs any plugin you don't have yet and updates the rest. Restart Claude Code (or run `/reload-plugins`) afterwards. Run it again whenever you want the latest versions.
+
+To do it by hand instead, add the marketplace once (user level):
 
 ```
 /plugin marketplace add belaboros/bb-claude-plugins

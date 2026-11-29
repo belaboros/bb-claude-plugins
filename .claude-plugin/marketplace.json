@@ -17,7 +17,7 @@
     {
       "name": "bb-session-tools",
       "source": "./plugins/bb-session-tools",
-      "description": "Save the current Claude Code conversation as Markdown under doc/sessions.",
+      "description": "Save the current Claude Code conversation (with subagent prompts and replies) as Markdown under docs/sessions.",
       "category": "productivity"
     },
     {

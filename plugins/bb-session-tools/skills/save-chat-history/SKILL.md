@@ -10,6 +10,8 @@ Export this session's transcript to `docs/sessions/` in the project root.
 
 Name (optional, may be empty): $ARGUMENTS
 
+Always save, without asking for confirmation, whatever `.bb-session-tools.json` says: running this skill is an explicit request. The default in that file (`true`, `false` or `ask`, set with `/bb-session-tools:set-default-for-saving-chat-history`) only decides what the project's `SessionEnd` hook does when a session ends.
+
 ## Steps
 
 1. Run the exporter (Python 3, standard library only). Pass `--name` only when a name was given above; otherwise leave it out, and do not make one up.

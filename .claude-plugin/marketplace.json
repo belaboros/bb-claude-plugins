@@ -11,7 +11,7 @@
     {
       "name": "bb-git-workflow",
       "source": "./plugins/bb-git-workflow",
-      "description": "Commit all changes, optionally push the branch, merge into the main branch and push, or merge through a GitHub PR once its checks pass, in one step.",
+      "description": "Commit, push and finish work with the branching strategy each project chooses: directly on main, a local merge, or a GitHub pull request merged automatically or by a person.",
       "category": "development"
     },
     {

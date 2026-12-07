@@ -6,7 +6,7 @@ My personal Claude Code plugin marketplace: skills and commands for pet-project 
 
 | Plugin | Skills | Use in |
 |---|---|---|
-| `bb-git-workflow` | `/commit`, `/commit-push`, `/commit-merge-push`, `/commit-push-pr-merge`, `/commit-merge` | every git project |
+| `bb-git-workflow` | `/commit`, `/commit-push`, `/select-branching-strategy`, `/finish` (see [Branching strategies](#branching-strategies)) | every git project |
 | `bb-session-tools` | `/save-chat-history [name]` (writes to `docs/sessions/`) | every project |
 | `bb-visual-style` | `/extract-color-scheme`, `/extract-design-guide`, `/extract-color-scheme-and-design-guide-from-webpage`, `/create-mock-ui`, `/create-architecture-diagram-for-user-journey` | projects that generate images, UI mocks, architecture diagrams or HTML pages |
 
@@ -48,6 +48,21 @@ Enable project-specific plugins only in the project that needs them, by putting 
 
 Pull updates with `/plugin marketplace update bb-claude-plugins`.
 
+## Branching strategies
+
+Each project chooses once how finished work reaches its main branch, with `/select-branching-strategy`. The choice is saved in `.bb-git-workflow.json`; commit that file. From then on `/finish [commit message]` does the right steps:
+
+| Strategy | What `/finish` does |
+|---|---|
+| `direct` | commits on main and pushes |
+| `local-merge` | commits, merges the branch into main locally and pushes main; deletes a short-lived branch, keeps a permanent one such as `dev` |
+| `pr-auto-merge` | commits, opens a pull request, merges it once CI passes and deletes the branch |
+| `pr-human-merge` | commits, opens a pull request and stops; after a person has merged it, run `/finish` again to delete the branch |
+
+Started on main, `/finish` creates the branch first if the strategy needs one. Details, config keys and matching GitHub settings: [branching-strategies.md](plugins/bb-git-workflow/references/branching-strategies.md).
+
+`/finish` replaces `/commit-merge`, `/commit-merge-push` (both now `local-merge`) and `/commit-push-pr-merge` (now `pr-auto-merge`), which were removed in version 0.5.0.
+
 ## Develop new skills locally
 
 Try skills straight from the working copy before pushing them to GitHub.
@@ -70,7 +85,7 @@ Try skills straight from the working copy before pushing them to GitHub.
 
    Avoid `/plugin marketplace add <local path>` while you're still changing things: installed plugins are copied into Claude's plugin cache, so edits don't show up until you update the plugin.
 
-4. **Test skills with side effects in a throwaway repo.** Running `/commit-merge-push` here would push work in progress. Use a scratch repo with a local bare repo as its remote:
+4. **Test skills with side effects in a throwaway repo.** Running `/finish` here would push work in progress. Use a scratch repo with a local bare repo as its remote:
 
    Run this from the root of your clone; `PLUGINS` remembers where the plugins are:
 
@@ -83,7 +98,7 @@ Try skills straight from the working copy before pushing them to GitHub.
    claude --plugin-dir "$PLUGINS"
    ```
 
-   For `/commit-merge`, use a repo without a remote (a plain `git init`).
+   For `/finish`, first choose a strategy with `/select-branching-strategy`. The `pr-*` strategies need a GitHub repo.
 
 5. **Validate:**
 
@@ -91,7 +106,7 @@ Try skills straight from the working copy before pushing them to GitHub.
    claude plugin validate .
    ```
 
-6. **Ship.** Bump `version` in each changed plugin's `plugin.json`. Then, back in this repo on your branch, run `claude --plugin-dir ./plugins` and use `/commit-merge-push`. It commits, merges into `main` and pushes to GitHub.
+6. **Ship.** Bump `version` in each changed plugin's `plugin.json`. Then, back in this repo on your branch, run `claude --plugin-dir ./plugins` and use `/finish`. This repo's strategy is `local-merge`, so it commits, merges into `main` and pushes to GitHub.
 
 7. **Pick up the published version** where it's installed: `/plugin marketplace update bb-claude-plugins`.
 

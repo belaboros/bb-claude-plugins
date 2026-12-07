@@ -7,7 +7,7 @@ My personal Claude Code plugin marketplace: skills and commands for pet-project 
 | Plugin | Skills | Use in |
 |---|---|---|
 | `bb-git-workflow` | `/commit`, `/commit-push`, `/select-branching-strategy`, `/finish` (see [Branching strategies](#branching-strategies)) | every git project |
-| `bb-session-tools` | `/save-chat-history [name]` (writes to `docs/sessions/`) | every project |
+| `bb-session-tools` | `/save-chat-history [name]` (writes to `docs/sessions/`), `/set-default-for-saving-chat-history` (see [Saving the chat history](#saving-the-chat-history)) | every project |
 | `bb-visual-style` | `/extract-color-scheme`, `/extract-design-guide`, `/extract-color-scheme-and-design-guide-from-webpage`, `/create-mock-ui`, `/create-architecture-diagram-for-user-journey` | projects that generate images, UI mocks, architecture diagrams or HTML pages |
 
 ## Install
@@ -62,6 +62,18 @@ Each project chooses once how finished work reaches its main branch, with `/sele
 Started on main, `/finish` creates the branch first if the strategy needs one. Details, config keys and matching GitHub settings: [branching-strategies.md](plugins/bb-git-workflow/references/branching-strategies.md).
 
 `/finish` replaces `/commit-merge`, `/commit-merge-push` (both now `local-merge`) and `/commit-push-pr-merge` (now `pr-auto-merge`), which were removed in version 0.5.0.
+
+## Saving the chat history
+
+`/save-chat-history [name]` always saves the current session. What happens to a session when it ends is a choice per project, made with `/set-default-for-saving-chat-history [true | false | ask]` and stored in `.bb-session-tools.json`; commit that file.
+
+| Default | When a session ends |
+|---|---|
+| `true` | it is saved without asking |
+| `false` | it is not saved, and nothing is asked |
+| `ask` (also without the file) | a dialog asks whether to save it |
+
+The plugin has no hook of its own. The default is applied by the `SessionEnd` hook of projects made from [sdd-template-for-monorepo-with-claude](https://github.com/belaboros/sdd-template-for-monorepo-with-claude), which start with `false`.
 
 ## Develop new skills locally
 

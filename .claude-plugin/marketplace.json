@@ -17,7 +17,7 @@
     {
       "name": "bb-session-tools",
       "source": "./plugins/bb-session-tools",
-      "description": "Save the current Claude Code conversation (with subagent prompts and replies) as Markdown under docs/sessions.",
+      "description": "Save the current Claude Code conversation (with subagent prompts and replies) as Markdown under docs/sessions, and choose per project whether sessions are saved when they end.",
       "category": "productivity"
     },
     {

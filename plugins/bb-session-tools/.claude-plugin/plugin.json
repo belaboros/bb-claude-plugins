@@ -1,6 +1,6 @@
 {
   "name": "bb-session-tools",
-  "version": "0.3.0",
-  "description": "Save the current Claude Code conversation (with subagent prompts and replies) as Markdown under docs/sessions.",
+  "version": "0.4.0",
+  "description": "Save the current Claude Code conversation (with subagent prompts and replies) as Markdown under docs/sessions, and choose per project whether sessions are saved when they end.",
   "author": { "name": "Bela Boros" }
 }

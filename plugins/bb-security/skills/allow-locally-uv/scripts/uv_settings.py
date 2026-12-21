@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Work out the sandbox exceptions uv needs in a project's .claude/settings.local.json.
 
-Prints the entries to add and the complete new file. Changes nothing without --apply.
-Claude Code's sandbox protects its settings files, so --apply works only in a
+Prints the entries to add and the command that saves them. Changes nothing without
+--apply. Claude Code protects its settings files, so the user runs that command in a
 normal terminal.
 
 Standard library only.
@@ -10,6 +10,7 @@ Standard library only.
 import argparse
 import json
 import os
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -89,10 +90,11 @@ def main():
         return
     for key, new in added.items():
         print(f"Add to {key}: {', '.join(new)}")
-    text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
     if not a.apply:
-        print(f"\nComplete new file:\n\n{text}")
+        command = ["python3", "-I", os.path.abspath(__file__), *(["--offline"] if a.offline else []), "--apply"]
+        print(f"\nTo save, run this in a normal terminal:\n\ncd {shlex.quote(str(project))} && {shlex.join(command)}")
         return
+    text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
     try:
         file.parent.mkdir(exist_ok=True)
         file.write_text(text, encoding="utf-8")

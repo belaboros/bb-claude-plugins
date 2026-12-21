@@ -92,6 +92,8 @@ It aims for deny all + the minimum whitelist, and changes settings only after yo
 
 `/bb-security:enable-locally-npm` does the same for npm and npx: it adds npm's cache folder and `registry.npmjs.org` to `.claude/settings.local.json`. Run it once in each project that uses npm.
 
+Claude Code doesn't let Claude write its own settings files, so both skills show a command in the chat. Run it in a normal terminal to save the change; it keeps your other settings.
+
 ## Develop new skills locally
 
 Try skills straight from the working copy before pushing them to GitHub.

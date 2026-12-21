@@ -1,6 +1,6 @@
 {
   "name": "bb-security",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Review what a Claude Code session can access: directories, sandbox and permission settings per level, exposed SSH keys, and whether the bb-* skills can run with that access. Allow uv or npm in the sandbox for a single project.",
   "author": { "name": "Bela Boros" }
 }

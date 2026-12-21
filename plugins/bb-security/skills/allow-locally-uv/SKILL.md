@@ -8,7 +8,7 @@ allowed-tools: Bash(python3 -I "${CLAUDE_SKILL_DIR}/scripts/uv_settings.py"), Ba
 
 # Allow uv in this project
 
-Add what uv needs to `.claude/settings.local.json` in the project root. Changes only that file: not the user settings, not the shared `.claude/settings.json`, no commit.
+Add what uv needs to `.claude/settings.local.json` in the project root, with a command that the user runs. It changes only that file: not the user settings, not the shared `.claude/settings.json`, no commit.
 
 Option from the user (may be empty): $ARGUMENTS
 
@@ -30,15 +30,15 @@ Never add more than this, such as `uv *` in `sandbox.excludedCommands` (it would
    python3 -I "${CLAUDE_SKILL_DIR}/scripts/uv_settings.py"
    ```
 
-   It asks uv for its real folders and prints the entries to add and the complete new file, keeping everything that is already in it. An error → report it and stop. Nothing to add → go to step 3.
+   It asks uv for its real folders and prints the entries to add and the command that saves them. It changes nothing itself. An error → report it and stop. Nothing to add → go to step 3.
 
-2. **Save.** Write the printed file with the Write or Edit tool. Running this skill is the user's approval for exactly these entries. If the write is refused, don't try another way: ask the user to run this in their own terminal, from the project folder, with the real path filled in (and `--offline` if they chose it):
+2. **Hand over the command.** Claude Code doesn't let Claude write its own settings files, so the user saves the change. Don't try the Write or Edit tool, and don't run the command yourself. Put in the chat:
 
-   ```bash
-   python3 -I "${CLAUDE_SKILL_DIR}/scripts/uv_settings.py" --apply
-   ```
+   - the entries it will add, and their cost from the table
+   - the printed command, unchanged, in its own `bash` code block, to run in a normal terminal. It keeps everything that is already in the file, and creates the file if it is missing.
+   - if `git check-ignore .claude/settings.local.json` matches nothing: that the file could get committed, and a suggestion to ignore it
 
-   If `git check-ignore .claude/settings.local.json` matches nothing, tell the user that the file could get committed, and suggest ignoring it.
+   Then stop, and ask the user to say when it's done. Continue with step 3 after that.
 
 3. **Test** the folders:
 
@@ -47,7 +47,7 @@ Never add more than this, such as `uv *` in `sandbox.excludedCommands` (it would
    ```
 
    - It prints a Python version → the folders work. PyPI wasn't tested.
-   - "Operation not permitted" → the new settings may not be active yet. Ask the user to start a new session and run this command again.
+   - "Operation not permitted" → the command wasn't run, or the new settings aren't active yet. If the user ran it, ask the user to start a new session and run this command again.
 
 4. **Report** in a few lines: the entries added (or that nothing changed), the test result, and the cost from the table for what was added. To undo it, remove the entries from the file. Two things still need more than this:
    - Installing a new Python version (`uv python install`) writes to uv's Python folder and downloads from GitHub. Do that in a normal terminal.

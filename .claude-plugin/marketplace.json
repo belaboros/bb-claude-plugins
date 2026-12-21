@@ -9,6 +9,12 @@
   },
   "plugins": [
     {
+      "name": "bb-security",
+      "source": "./plugins/bb-security",
+      "description": "Review what a Claude Code session can access: directories, sandbox and permission settings per level, exposed SSH keys, and whether the bb-* skills can run with that access. Allow uv or npm in the sandbox for a single project.",
+      "category": "security"
+    },
+    {
       "name": "bb-git-workflow",
       "source": "./plugins/bb-git-workflow",
       "description": "Commit, push and finish work with the branching strategy each project chooses: directly on main, a local merge, or a GitHub pull request merged automatically or by a person.",

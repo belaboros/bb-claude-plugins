@@ -7,6 +7,7 @@ My personal Claude Code plugin marketplace: skills and commands for pet-project 
 | Plugin | Skills | Use in |
 |---|---|---|
 | `bb-git-workflow` | `/commit`, `/commit-push`, `/select-branching-strategy`, `/finish` (see [Branching strategies](#branching-strategies)) | every git project |
+| `bb-security` | `/review`, `/allow-locally-uv [offline]`, `/enable-locally-npm` (see [Reviewing what a session can access](#reviewing-what-a-session-can-access)) | every project |
 | `bb-session-tools` | `/save-chat-history [name]` (writes to `docs/sessions/`), `/set-default-for-saving-chat-history` (see [Saving the chat history](#saving-the-chat-history)) | every project |
 | `bb-visual-style` | `/extract-color-scheme`, `/extract-design-guide`, `/extract-color-scheme-and-design-guide-from-webpage`, `/create-mock-ui`, `/create-architecture-diagram-for-user-journey` | projects that generate images, UI mocks, architecture diagrams or HTML pages |
 
@@ -33,6 +34,7 @@ Enable the everywhere plugins at user scope:
 ```
 /plugin install bb-git-workflow@bb-claude-plugins
 /plugin install bb-session-tools@bb-claude-plugins
+/plugin install bb-security@bb-claude-plugins
 ```
 
 Enable project-specific plugins only in the project that needs them, by putting this in its `.claude/settings.json`:
@@ -74,6 +76,21 @@ Started on main, `/finish` creates the branch first if the strategy needs one. D
 | `ask` (also without the file) | a dialog asks whether to save it |
 
 The plugin has no hook of its own. The default is applied by the `SessionEnd` hook of projects made from [sdd-template-for-monorepo-with-claude](https://github.com/belaboros/sdd-template-for-monorepo-with-claude), which start with `false`.
+
+## Reviewing what a session can access
+
+`/bb-security:review` shows what the current Claude Code session can reach and helps to tighten it:
+
+- the default approach of each settings level (managed, project-local, project, user): deny all + whitelist, or allow all + blacklist
+- which folders Bash commands can read or write, tested in the session itself
+- warnings if `~/.ssh` or anything else outside the project and the temp folder is accessible
+- whether the `bb-*` skills can run with that access, and the smallest exception for each one that can't
+
+It aims for deny all + the minimum whitelist, and changes settings only after you approve the exact change. If the sandbox hides your settings from the session, it gives you a command to run in your own terminal.
+
+`/bb-security:allow-locally-uv [offline]` lets sandboxed commands use uv in the current project only. It adds uv's cache folder, its Python folder (read-only) and the PyPI hosts to `.claude/settings.local.json`; with `offline`, it leaves PyPI out.
+
+`/bb-security:enable-locally-npm` does the same for npm and npx: it adds npm's cache folder and `registry.npmjs.org` to `.claude/settings.local.json`. Run it once in each project that uses npm.
 
 ## Develop new skills locally
 
